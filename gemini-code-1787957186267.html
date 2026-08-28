@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Portfolio | Salty Solutions & Capstone Projects</title>
+  <style>
+    /* --- CSS RESET & VARIABLES --- */
+    :root {
+      --bg-main: #0a0f1d;
+      --bg-card: #131b2e;
+      --bg-card-hover: #1c2740;
+      --accent: #00f0ff;
+      --accent-muted: #00a8b5;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-stack);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* --- NAV BAR --- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 15, 29, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo { font-weight: 700; color: var(--accent); font-size: 1.2rem; }
+    nav ul { display: flex; gap: 1.5rem; list-style: none; }
+    nav a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: 0.2s; }
+    nav a:hover { color: var(--accent); }
+
+    /* --- CONTAINER & LAYOUT --- */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 6rem 0 2rem; }
+
+    /* --- HERO SECTION --- */
+    .hero { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; }
+    .hero h1 { font-size: 3rem; margin-bottom: 0.5rem; color: #fff; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg-main);
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+    .btn:hover { background: var(--accent-muted); color: #fff; }
+
+    /* --- SECTION TITLES --- */
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      color: #fff;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    /* --- CAPSTONE DETAILED FEATURE --- */
+    .project-hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .project-header h3 { font-size: 1.6rem; color: #fff; }
+    .sponsor-tag {
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      border: 1px solid var(--accent);
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 1rem;
+      border-radius: 6px;
+    }
+    .spec-item strong { display: block; color: var(--accent); font-size: 0.9rem; }
+    
+    /* --- GALLERY GRID --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+    .gallery-card .desc { padding: 1rem; font-size: 0.9rem; color: var(--text-muted); }
+
+    /* --- VIDEO EMBED CONTAINER --- */
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+
+    /* --- FOOTER --- */
+    footer { text-align: center; color: var(--text-muted); margin-top: 4rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Engineering Portfolio</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#video">Demo Video</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <section id="about" class="hero">
+      <h1>Mechanical & Systems <span>Engineering</span></h1>
+      <p>Specializing in testing rig design, fluid systems emulation, and sensor validation for extreme environments.</p>
+      <div>
+        <a href="#projects" class="btn">View Featured Project</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Project</h2>
+
+      <div class="project-hero-card">
+        <div class="project-header">
+          <div>
+            <h3>Brine Level Sensor Testing Rig (Desalination Plant)</h3>
+            <p style="color: var(--text-muted); margin-top: 0.2rem;">Salty Solutions Capstone Team</p>
+          </div>
+          <span class="sponsor-tag">Sponsor: Solar Power and Water</span>
+        </div>
+
+        <p>Designed and built a custom test rig to evaluate water-level sensors for application in an Arizona desalination plant. The system emulates a critical tank containing highly corrosive brine solution to quantify sensor repeatability, operational consistency, and long-term reliability under accelerated lifetime testing.</p>
+
+        <div class="specs-grid">
+          <div class="spec-item">
+            <strong>Vacuum Level</strong>
+            4.75 kPa target pressure
+          </div>
+          <div class="spec-item">
+            <strong>HALT Cycles</strong>
+            100,000 continuous fluid oscillations
+          </div>
+          <div class="spec-item">
+            <strong>Key Finding</strong>
+            Vibration sensor outperformed capacitive methods
+          </div>
+          <div class="spec-item">
+            <strong>Structural Frame</strong>
+            Modular 80/20 T-Slot & Steel Tubing
+          </div>
+        </div>
+
+        <h4 style="color: #fff; margin-top: 1.5rem; margin-bottom: 0.5rem;">Hardware Integration Highlights</h4>
+        <ul style="color: var(--text-muted); padding-left: 1.2rem;">
+          <li><strong>Pneumatic Control:</strong> Integrated oil-free Rocker vacuum pump, analog pressure gauge, and liquid trap.</li>
+          <li><strong>Dual Channel Testing:</strong> Parallel acrylic channels with threaded NPT ports for side-by-side non-contact and contact sensor validation.</li>
+          <li><strong>Electrical Enclosure:</strong> NEMA/IP-rated control box housing relay logic and microcontroller DAQ for continuous cycling.</li>
+        </ul>
+
+        <h4 style="color: #fff; margin-top: 2rem; margin-bottom: 0.5rem;">System Hardware Gallery</h4>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="Screenshot 2026-08-28 at 3.41.44 PM.jpg" alt="Full Test Rig Architecture" onerror="this.src='https://via.placeholder.com/400x250/131b2e/00f0ff?text=Full+Rig+Overview'">
+            <div class="desc"><strong>Full System Overview:</strong> Modular aluminum framing, control box, and dual vertical brine reservoirs.</div>
+          </div>
+          <div class="gallery-card">
+            <img src="Screenshot 2026-08-28 at 3.41.09 PM.jpg" alt="Vacuum Pump and Gauge Setup" onerror="this.src='https://via.placeholder.com/400x250/131b2e/00f0ff?text=Vacuum+%26+Pneumatics'">
+            <div class="desc"><strong>Pneumatics & Gauge:</strong> Rocker vacuum pump setup with moisture filter and pressure regulation.</div>
+          </div>
+          <div class="gallery-card">
+            <img src="Screenshot 2026-08-28 at 3.41.24 PM.jpg" alt="Non-Contact Sensor Mounting" onerror="this.src='https://via.placeholder.com/400x250/131b2e/00f0ff?text=Sensor+Mounting'">
+            <div class="desc"><strong>Sensor Evaluation:</strong> Non-contact sensor mounted along clear acrylic testing channel.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <h2 class="section-title">Project Demonstration</h2>
+      <p style="color: var(--text-muted);">Watch the testing rig in action oscillating fluid under vacuum during HALT trials:</p>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/pkcSlOhe2-0" title="Solar Power and Water - Salty Solutions" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Get In Touch</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">Interested in discussing this project or engineering opportunities?</p>
+      <a href="mailto:your.email@example.com" class="btn">Send Email</a>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Engineering Portfolio. Built for GitHub Pages.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
